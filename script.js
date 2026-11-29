@@ -13,7 +13,7 @@
      Leave it empty to use the href written in index.html instead.
      ----------------------------------------------------------------------- */
   const CONFIG = {
-    calendlyUrl: ''
+    calendlyUrl: 'https://calendly.com/bodyshifaa/30min'
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);

@@ -65,6 +65,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 /* Subtle grain over the whole page */
 body::after {
   content: "";
