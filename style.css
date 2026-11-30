@@ -4,21 +4,23 @@
    two small) and one "movement line" threads through the page.
    ========================================================================= */
 
+
+
 /* ---------- 1. TOKENS ---------- */
 :root {
-  /* Brand palette */
-  --green: #214C43;
-  --sage: #A8C9AD;
-  --peach: #F2A889;
-  --butter: #F5E9B8;
-  --ivory: #FAF8F1;
-  --charcoal: #292E2B;
+  /* Brand palette (نفس أسماء المتغيرات القديمة، بألوان جديدة) */
+  --green: #2596D1;     /* الأزرق السماوي - اللون الرئيسي */
+  --sage: #7DBDE3;      /* تدرج فاتح من الأزرق السماوي */
+  --peach: #D81B7A;     /* الوردي الفاقع (الماجنتا) - لون التمييز */
+  --butter: #F08CBD;    /* تدرج فاتح من الماجنتا */
+  --ivory: #F2F4F7;     /* الأبيض الرمادي - الخلفية */
+  --charcoal: #231F20;  /* الأسود الفحمي */
 
   /* Derived tones */
   --green-700: color-mix(in srgb, var(--green) 82%, #000);
-  --sage-100: color-mix(in srgb, var(--sage) 22%, var(--ivory));
-  --sage-200: color-mix(in srgb, var(--sage) 50%, var(--ivory));
-  --peach-100: color-mix(in srgb, var(--peach) 45%, var(--ivory));
+  --sage-100: color-mix(in srgb, var(--green) 12%, var(--ivory));
+  --sage-200: color-mix(in srgb, var(--green) 28%, var(--ivory));
+  --peach-100: color-mix(in srgb, var(--peach) 14%, var(--ivory));
 
   --ink: var(--charcoal);
   --ink-soft: color-mix(in srgb, var(--charcoal) 74%, var(--ivory));
@@ -45,6 +47,7 @@
   --leaf-small: clamp(0.75rem, 2vw, 1.5rem);
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
+
 
 /* ---------- 2. BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; }
