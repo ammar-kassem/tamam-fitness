@@ -9,9 +9,9 @@
 /* ---------- 1. TOKENS ---------- */
 :root {
   /* Brand palette (نفس أسماء المتغيرات القديمة، بألوان جديدة) */
-  --green: #2596D1;     /* الأزرق السماوي - اللون الرئيسي */
+  --green: #41abe3;     /* الأزرق السماوي - اللون الرئيسي */
   --sage: #7DBDE3;      /* تدرج فاتح من الأزرق السماوي */
-  --peach: #D81B7A;     /* الوردي الفاقع (الماجنتا) - لون التمييز */
+  --peach: #da72a4;     /* الوردي الفاقع (الماجنتا) - لون التمييز */
   --butter: #F08CBD;    /* تدرج فاتح من الماجنتا */
   --ivory: #F2F4F7;     /* الأبيض الرمادي - الخلفية */
   --charcoal: #231F20;  /* الأسود الفحمي */
@@ -313,7 +313,9 @@ body.modal-open { overflow: hidden; }
 .hero__video { animation-delay: 0.75s; }
 .hero__actions { animation-delay: 0.9s; }
 .hero__visual { animation-delay: 0.35s; }
-
+span[data-count="2012"] {
+    color: var(--green) !important;
+}
 .hero__visual {
   position: relative;
   isolation: isolate;
@@ -707,7 +709,7 @@ body.modal-open { overflow: hidden; }
   font-weight: 800;
   font-size: var(--fs-stat);
   line-height: 0.95;
-  color: var(--green);
+  color: white;
 }
 .stat__plus { font-weight: 300; }
 .stat__label { margin-top: 0.6rem; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--charcoal); }
@@ -991,4 +993,82 @@ body.modal-open { overflow: hidden; }
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
+}
+
+
+
+
+
+/* ---------- WHO THIS IS FOR ---------- */
+.for-you { padding-block: var(--space-2xl); }
+.for-you__grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) {
+  .for-you__grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
+}
+
+.for-you__head { position: relative; }
+.for-you__head > * { position: relative; z-index: 1; }
+.for-you__blob {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset-block-start: -2rem;
+  inset-inline-end: -2.5rem;
+  width: 11rem; height: 11rem;
+  border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+  background: var(--sage-200);
+  animation: float 12s ease-in-out infinite alternate;
+}
+.for-you__title { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem); line-height: 1.3; color: var(--green); }
+.for-you__line { display: block; }
+.for-you__line--bold { font-weight: 800; }
+.for-you__line--light { font-weight: 300; color: var(--charcoal); padding-inline-start: 0.9em; }
+
+.for-you__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 520px) {
+  .for-you__list { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; padding-bottom: clamp(1rem, 3vw, 2.5rem); }
+  /* second column sits lower for an asymmetric rhythm (offset doesn't affect layout) */
+  .for-you__list li { position: relative; }
+  .for-you__list li:nth-child(even) { top: clamp(1rem, 3vw, 2.5rem); }
+}
+
+.need {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6.5rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 2.5rem 0.75rem;
+  background: var(--sage-200);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.for-you__list li:nth-child(3n+2) .need { background: var(--butter); }
+.for-you__list li:nth-child(3n+3) .need { background: var(--peach-100); }
+.for-you__list li:nth-child(even) .need { border-radius: 0.75rem 2.5rem; }
+.need:hover {
+  transform: translateY(-0.3rem) rotate(-0.8deg);
+  box-shadow: 0 20px 30px -24px rgba(33, 76, 67, 0.6);
+}
+
+.need__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem; height: 2.6rem;
+  border-radius: 1rem 0.35rem 1rem 0.35rem;
+  background: var(--green);
+  color: var(--ivory);
+  font-size: 0.9rem;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+.need:hover .need__mark { background: var(--peach); color: var(--charcoal); }
+.need__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--green);
 }
