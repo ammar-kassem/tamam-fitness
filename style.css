@@ -9,13 +9,12 @@
 /* ---------- 1. TOKENS ---------- */
 :root {
   /* Brand palette (نفس أسماء المتغيرات القديمة، بألوان جديدة) */
- --green: #0088d2;     /* الأزرق السماوي - اللون الرئيسي */
-  --sage: #6aa9cd;      /* تدرج فاتح من الأزرق السماوي */
-  --peach: #da72a4;     /* الوردي الفاقع (الماجنتا) - لون التمييز */
-  --butter: #F08CBD;    /* تدرج فاتح من الماجنتا */
-  --ivory: #F2F4F7;     /* الأبيض الرمادي - الخلفية */
-  --charcoal: #231F20;  /* الأسود الفحمي */
-
+   --green: #45A9DF;      /* أزرق سماوي هادئ */
+    --sage: #A3D2EA;       /* أزرق فاتح */
+    --peach: #E99BC1;      /* وردي ناعم */
+    --butter: #F5C4DC;     /* وردي فاتح جداً */
+    --ivory: #F8FAFC;      /* أبيض رمادي ناعم */
+    --charcoal: #34313A;   /* فحمي ناعم */
   /* Derived tones */
   --green-700: color-mix(in srgb, var(--green) 82%, #000);
   --sage-100: color-mix(in srgb, var(--green) 12%, var(--ivory));
@@ -132,7 +131,7 @@ body.modal-open { overflow: hidden; }
   inset-inline-start: 0.75rem;
   z-index: 700;
   padding: 0.6rem 1rem;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+ 
 
   background: var(--green);
   color: var(--ivory);
@@ -145,7 +144,7 @@ body.modal-open { overflow: hidden; }
 .on-dark {
   --ink: var(--ivory);
   --ink-soft: color-mix(in srgb, var(--ivory) 80%, var(--green));
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+ 
   --focus: var(--butter);
   color: var(--ivory);
 }
@@ -185,7 +184,7 @@ body.modal-open { overflow: hidden; }
   --btn-bg: var(--peach);
   --btn-fg: var(--charcoal);
   --btn-hover-bg: var(--green);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+ 
   --btn-hover-fg: var(--ivory);
   --disc-bg: var(--green);
   --disc-fg: var(--ivory);
@@ -241,7 +240,7 @@ body.modal-open { overflow: hidden; }
 
 .btn--butter {
   --btn-bg: var(--butter); --btn-fg: var(--green);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+ 
   --btn-hover-bg: var(--peach); --btn-hover-fg: var(--charcoal);
   --disc-bg: var(--green); --disc-fg: var(--butter);
   --disc-hover-bg: var(--charcoal); --disc-hover-fg: var(--peach);
@@ -294,7 +293,7 @@ body.modal-open { overflow: hidden; }
   padding: 0.4rem 1.1rem;
   background: var(--butter);
   color: var(--green);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+ 
   border-radius: 1.2rem 0.35rem 1.2rem 0.35rem;
   font-size: 0.95rem;
   font-weight: 500;
@@ -307,7 +306,7 @@ body.modal-open { overflow: hidden; }
 .hero__line--bold { font-weight: 800; color: var(--green); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
 .hero__line--light { font-weight: 300; color: var(--charcoal); padding-inline-start: 0.9em; }
 
-.hero__lead { max-width: 34rem; font-size: var(--fs-lead); color: var(--ink-soft); }
+.hero__lead { max-width: 34rem; font-size: 20px; color: var(--ink-soft); font-weight: bold; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
 
 /* Orchestrated entrance — the one deliberate load moment */
@@ -321,7 +320,7 @@ body.modal-open { overflow: hidden; }
 .hero__visual { animation-delay: 0.35s; }
 span[data-count="2012"] {
     color: var(--green) !important;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+   
 }
 .hero__visual {
   position: relative;
@@ -1078,4 +1077,85 @@ span[data-count="2012"] {
   font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
   line-height: 1.4;
   color: var(--green);
+}
+
+
+
+
+
+
+/* ---------- WOMEN'S MOVEMENT ISSUES ---------- */
+.issues { padding-block: var(--space-2xl); }
+.issues__head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.issues__title { font-size: var(--fs-h2); line-height: 1.3; color: var(--green); }
+
+.issues__list { border-top: 1px solid color-mix(in srgb, var(--green) 25%, transparent); }
+
+.issue {
+  --issue-bg: var(--sage-200);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+  padding: 1.6rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--green) 25%, transparent);
+}
+.issue:nth-child(even) { --issue-bg: var(--peach-100); }
+
+/* Background that sweeps in on hover */
+.issue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.75rem 0.5rem;
+  background: var(--issue-bg);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
+}
+.issue:nth-child(even)::before { border-radius: 0.5rem 1.75rem; }
+.issue:hover::before { transform: scaleX(1); }
+
+.issue__num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--green-900, #00263f);
+  transition: transform 0.5s var(--ease);
+}
+.issue:hover .issue__num { transform: translateX(-0.35rem); }
+
+.issue__title {
+  align-self: center;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.4;
+  color: var(--green-900, #00263f);
+}
+
+.issue__tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.issue__tags li {
+  padding: 0.35rem 1rem;
+  border-radius: 1rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+  background: var(--sage-100);
+  color: var(--charcoal);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  transition: background 0.4s var(--ease);
+}
+.issue__tags li:nth-child(even) { border-radius: 0.3rem 1rem; }
+.issue:hover .issue__tags li { background: var(--ivory); }
+
+@media (min-width: 860px) {
+  .issue {
+    grid-template-columns: 5rem minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 2rem 1.5rem;
+  }
+  .issue__tags { grid-column: auto; }
 }
