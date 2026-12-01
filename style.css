@@ -9,8 +9,8 @@
 /* ---------- 1. TOKENS ---------- */
 :root {
   /* Brand palette (نفس أسماء المتغيرات القديمة، بألوان جديدة) */
-  --green: #41abe3;     /* الأزرق السماوي - اللون الرئيسي */
-  --sage: #7DBDE3;      /* تدرج فاتح من الأزرق السماوي */
+ --green: #0088d2;     /* الأزرق السماوي - اللون الرئيسي */
+  --sage: #6aa9cd;      /* تدرج فاتح من الأزرق السماوي */
   --peach: #da72a4;     /* الوردي الفاقع (الماجنتا) - لون التمييز */
   --butter: #F08CBD;    /* تدرج فاتح من الماجنتا */
   --ivory: #F2F4F7;     /* الأبيض الرمادي - الخلفية */
@@ -132,6 +132,8 @@ body.modal-open { overflow: hidden; }
   inset-inline-start: 0.75rem;
   z-index: 700;
   padding: 0.6rem 1rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+
   background: var(--green);
   color: var(--ivory);
   border-radius: 1rem 0.3rem;
@@ -143,11 +145,12 @@ body.modal-open { overflow: hidden; }
 .on-dark {
   --ink: var(--ivory);
   --ink-soft: color-mix(in srgb, var(--ivory) 80%, var(--green));
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   --focus: var(--butter);
   color: var(--ivory);
 }
 
-.section-title { font-size: var(--fs-h2); line-height: 1.3; color: var(--green); }
+.section-title { font-size: var(--fs-h2); line-height: 1.3; color: var(--green); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);}
 .on-dark .section-title { color: var(--ivory); }
 .section-lead { font-size: var(--fs-lead); max-width: 34rem; color: var(--ink-soft); }
 
@@ -182,6 +185,7 @@ body.modal-open { overflow: hidden; }
   --btn-bg: var(--peach);
   --btn-fg: var(--charcoal);
   --btn-hover-bg: var(--green);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   --btn-hover-fg: var(--ivory);
   --disc-bg: var(--green);
   --disc-fg: var(--ivory);
@@ -237,6 +241,7 @@ body.modal-open { overflow: hidden; }
 
 .btn--butter {
   --btn-bg: var(--butter); --btn-fg: var(--green);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   --btn-hover-bg: var(--peach); --btn-hover-fg: var(--charcoal);
   --disc-bg: var(--green); --disc-fg: var(--butter);
   --disc-hover-bg: var(--charcoal); --disc-hover-fg: var(--peach);
@@ -289,6 +294,7 @@ body.modal-open { overflow: hidden; }
   padding: 0.4rem 1.1rem;
   background: var(--butter);
   color: var(--green);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   border-radius: 1.2rem 0.35rem 1.2rem 0.35rem;
   font-size: 0.95rem;
   font-weight: 500;
@@ -298,7 +304,7 @@ body.modal-open { overflow: hidden; }
 
 .hero__title { margin-block: 1.25rem 1.5rem; font-size: var(--fs-hero); line-height: 1.28; }
 .hero__line { display: block; }
-.hero__line--bold { font-weight: 800; color: var(--green); }
+.hero__line--bold { font-weight: 800; color: var(--green); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
 .hero__line--light { font-weight: 300; color: var(--charcoal); padding-inline-start: 0.9em; }
 
 .hero__lead { max-width: 34rem; font-size: var(--fs-lead); color: var(--ink-soft); }
@@ -315,6 +321,7 @@ body.modal-open { overflow: hidden; }
 .hero__visual { animation-delay: 0.35s; }
 span[data-count="2012"] {
     color: var(--green) !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 .hero__visual {
   position: relative;
@@ -343,7 +350,7 @@ span[data-count="2012"] {
   background: linear-gradient(165deg, var(--sage), color-mix(in srgb, var(--sage) 45%, var(--butter)));
   box-shadow: 0 40px 60px -40px rgba(33, 76, 67, 0.7);
 }
-.portrait__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; fill: color-mix(in srgb, var(--green) 20%, transparent); }
+.portrait__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; fill: color-mix(in srgb, var(--green) 20%, transparent); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);}
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .shape { position: absolute; }
